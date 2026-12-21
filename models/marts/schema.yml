@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: One row per customer, enriched with home city and ride activity.
+    columns:
+      - name: CUSTOMER_ID
+        tests: [not_null, unique]
+  - name: dim_drivers
+    description: One row per driver, enriched with home city and performance metrics.
+    columns:
+      - name: DRIVER_ID
+        tests: [not_null, unique]
+  - name: dim_cities
+    columns:
+      - name: CITY_ID
+        tests: [not_null, unique]
+  - name: dim_vehicles
+    description: Current driver-to-vehicle assignment; a vehicle can have multiple historical assignments in source.
+    columns:
+      - name: VEHICLE_ID
+        tests: [not_null]
+  - name: dim_ride_types
+    columns:
+      - name: RIDE_TYPE_ID
+        tests: [not_null, unique]
+  - name: fact_rides
+    description: One row per ride request.
+    columns:
+      - name: RIDE_ID
+        tests: [not_null, unique]
+      - name: CUSTOMER_ID
+        tests: [not_null]
+      - name: DRIVER_ID
+        tests: [not_null]
+      - name: RIDE_STATUS
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['COMPLETED', 'CANCELLED', 'DRIVER_CANCELLED']
+  - name: fact_payments
+    description: One row per payment transaction.
+    columns:
+      - name: PAYMENT_ID
+        tests: [not_null, unique]
+      - name: RIDE_ID
+        tests: [not_null]
+  - name: fact_driver_payouts
+    columns:
+      - name: PAYOUT_ID
+        tests: [not_null, unique]
+  - name: fact_ratings
+    columns:
+      - name: RATING_ID
+        tests: [not_null, unique]

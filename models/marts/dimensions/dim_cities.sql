@@ -1,0 +1,2 @@
+SELECT CITY_ID, CITY_NAME, STATE_NAME, COUNTRY
+FROM {{ ref('stg_cities') }}

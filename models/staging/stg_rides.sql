@@ -1,0 +1,14 @@
+SELECT
+    RIDE_ID,
+    CUSTOMER_ID,
+    DRIVER_ID,
+    CITY_ID,
+    RIDE_TYPE_ID,
+    BOOKING_TIMESTAMP,
+    PICKUP_LOCATION,
+    DROP_LOCATION,
+    DISTANCE_KM,
+    DURATION_MINUTES,
+    RIDE_STATUS,
+    FARE_AMOUNT
+FROM {{ source('rapido_raw', 'rides') }}

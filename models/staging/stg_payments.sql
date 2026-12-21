@@ -1,0 +1,9 @@
+SELECT
+    PAYMENT_ID,
+    RIDE_ID,
+    PAYMENT_TIMESTAMP,
+    PAYMENT_METHOD,
+    PAYMENT_STATUS,
+    AMOUNT,
+    TRANSACTION_REFERENCE
+FROM {{ source('rapido_raw', 'payments') }}

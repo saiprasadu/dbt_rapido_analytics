@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: rapido_raw
+    database: RAPIDO_DB
+    schema: RAW
+    tables:
+      - name: cities
+      - name: customers
+      - name: drivers
+      - name: vehicles
+      - name: driver_vehicles
+      - name: ride_types
+      - name: rides
+      - name: ride_status_history
+      - name: payments
+      - name: driver_payouts
+      - name: ratings
+      - name: promotions
+      - name: ride_promotions
