@@ -47,6 +47,3 @@ models:
     marts:
       +schema: MARTS
       +materialized: table
-
-dbt-cloud:
-  project-id: 70506183187170
